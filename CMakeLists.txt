@@ -21,6 +21,7 @@ set(msg_files
         "msg/RobotStateTwoLegs.msg"
         "msg/JointStateSixJoints.msg"
         "msg/ContactStateTwoLegs.msg"
+        "msg/FeetContactStateSingleLeg.msg"
 )
 
 find_package(ament_cmake REQUIRED)

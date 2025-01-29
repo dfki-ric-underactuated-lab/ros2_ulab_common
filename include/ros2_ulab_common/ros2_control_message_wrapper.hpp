@@ -10,7 +10,7 @@
 template <class MSG_TYPE>
 class MessageHandles {
  private:
-  rclcpp::Logger &logger_;
+  rclcpp::Logger logger_;
   std::vector<std::shared_ptr<hardware_interface::Handle>> handles_;
   std::vector<std::unique_ptr<double>> memories_;
   std::vector<std::function<double()>> get_message_funs_;
@@ -58,7 +58,7 @@ class MessageHandles {
           case rosidl_typesupport_introspection_cpp::ROS_TYPE_BOOLEAN:
             for (unsigned int idx = 0; idx < message_member->array_size_; idx++) {
               add_msg_field_to_state_interfaces(
-                  prefix + std::string(message_member->name_),
+                  prefix + "/" + std::string(message_member->name_),
                   std::to_string(idx),
                   [this, message_member, pre_offset, idx]() -> double {
                     return *(reinterpret_cast<const bool *>((*(message_member->get_const_function))(
@@ -73,7 +73,7 @@ class MessageHandles {
           case rosidl_typesupport_introspection_cpp::ROS_TYPE_DOUBLE:
             for (unsigned int idx = 0; idx < message_member->array_size_; idx++) {
                             add_msg_field_to_state_interfaces(
-                  prefix + std::string(message_member->name_),
+                  prefix + "/" + std::string(message_member->name_),
                   std::to_string(idx),
                   [this, message_member, pre_offset, idx]() -> double {
                     return *(reinterpret_cast<const double *>((*(message_member->get_const_function))(
@@ -147,7 +147,7 @@ class MessageHandles {
   };
 
  protected:
-  MessageHandles(const MSG_TYPE &init_msg, rclcpp::Logger &logger, const std::string &name_prefix)
+  MessageHandles(const MSG_TYPE &init_msg, const rclcpp::Logger &logger, const std::string &name_prefix)
       : logger_(logger), msg_data_(init_msg) {
     const rosidl_message_type_support_t *type_support =
         rosidl_typesupport_cpp::get_message_type_support_handle<MSG_TYPE>();
@@ -191,7 +191,7 @@ class MsgState : public MessageHandles<MSG_TYPE> {
   std::vector<hardware_interface::StateInterface::SharedPtr> state_interfaces_;
 
  public:
-  MsgState(const MSG_TYPE &init_msg, rclcpp::Logger &logger, const std::string &name_prefix)
+  MsgState(const MSG_TYPE &init_msg, const rclcpp::Logger &logger, const std::string &name_prefix)
       : MessageHandles<MSG_TYPE>(init_msg, logger, name_prefix) {
     state_interfaces_.resize(MessageHandles<MSG_TYPE>::GetHandles().size());
     for (unsigned int i = 0; i < MessageHandles<MSG_TYPE>::GetHandles().size(); i++) {
@@ -211,7 +211,7 @@ class MsgCmd : public MessageHandles<MSG_TYPE> {
   std::vector<hardware_interface::CommandInterface::SharedPtr> cmd_interfaces;
 
  public:
-  MsgCmd(const MSG_TYPE &init_msg, rclcpp::Logger &logger, const std::string &name_prefix)
+  MsgCmd(const MSG_TYPE &init_msg, const rclcpp::Logger &logger, const std::string &name_prefix)
       : MessageHandles<MSG_TYPE>(init_msg, logger, name_prefix) {
     cmd_interfaces.resize(MessageHandles<MSG_TYPE>::GetHandles().size());
     for (unsigned int i = 0; i < MessageHandles<MSG_TYPE>::GetHandles().size(); i++) {

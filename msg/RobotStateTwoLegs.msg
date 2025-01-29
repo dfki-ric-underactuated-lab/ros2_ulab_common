@@ -1,8 +1,9 @@
 std_msgs/Header header
 
-geometry_msgs/PoseWithCovariance pose
-geometry_msgs/TwistWithCovariance twist
+geometry_msgs/Pose pose
+geometry_msgs/Twist twist
 geometry_msgs/Accel acceleration
 
-JointStateSixJoints joint_state
-ContactStateTwoLegs feet_contacts
+FeetContactStateSingleLeg ll
+FeetContactStateSingleLeg rl
+
