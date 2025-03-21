@@ -16,13 +16,7 @@ set(THIS_PACKAGE_INCLUDE_DEPENDS
     std_msgs
 )
 
-set(msg_files 
-        "msg/JointCmdSixJoints.msg"
-        "msg/RobotStateTwoLegs.msg"
-        "msg/JointStateSixJoints.msg"
-        "msg/ContactStateTwoLegs.msg"
-        "msg/FeetContactStateSingleLeg.msg"
-)
+
 
 find_package(ament_cmake REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
@@ -40,17 +34,6 @@ find_package(hardware_interface REQUIRED)
 find_package(rosidl_typesupport_introspection_cpp REQUIRED)
 find_package(rosidl_typesupport_cpp REQUIRED)
 
-rosidl_generate_interfaces(
-        ${PROJECT_NAME}
-        ${msg_files}
-        DEPENDENCIES
-        std_msgs
-        builtin_interfaces
-        geometry_msgs
-        sensor_msgs
-        )
-
-rosidl_get_typesupport_target(cpp_typesupport_target "${PROJECT_NAME}" "rosidl_typesupport_cpp")
 ament_export_dependencies(rosidl_typesupport_introspection_cpp)
 
 # Install targets
