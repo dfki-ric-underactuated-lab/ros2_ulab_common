@@ -16,6 +16,10 @@ class SequenceView {
   SequenceView(T* data) : data_(data) {}
   SequenceView(std::array<T, len>& array) : data_(array.data()) {}
   SequenceView(std::vector<T>& vector) : data_(vector.data()) { assert(vector.size() == len); }
+  template<typename U>
+  SequenceView(const std::array<U, len>& array) : data_(array.data()) {}
+  template<typename U>
+  SequenceView(const std::vector<U>& vector) : data_(vector.data()) { assert(vector.size() == len); }
 };
 
 //// For bool vectors everything is different

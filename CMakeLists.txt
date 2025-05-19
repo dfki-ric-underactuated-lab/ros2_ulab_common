@@ -37,9 +37,8 @@ find_package(rosidl_typesupport_cpp REQUIRED)
 ament_export_dependencies(rosidl_typesupport_introspection_cpp)
 
 # Install targets
-install(DIRECTORY include DESTINATION share/${PROJECT_NAME})
-install(DIRECTORY include/ DESTINATION include/${PROJECT_NAME}
-)
+install(DIRECTORY include DESTINATION share/)
+install(DIRECTORY include/ DESTINATION include/)
 
 ament_export_include_directories(include)
 ament_export_dependencies(${THIS_PACKAGE_INCLUDE_DEPENDS})
