@@ -13,7 +13,7 @@
   <build_depend>hardware_interface</build_depend>
   <member_of_group>rosidl_interface_packages</member_of_group>
   <depend>rosidl_typesupport_introspection_cpp</depend>
-  <depend>interfaces</depend>
+  <!--depend>interfaces</depend-->
   <depend>rclcpp</depend>
   <depend>sensor_msgs</depend>
 
